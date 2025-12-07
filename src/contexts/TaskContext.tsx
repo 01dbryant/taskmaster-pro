@@ -8,7 +8,6 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Mock data - replace with actual API calls
   const mockTasks: Task[] = [
     {
       id: '1',
@@ -36,7 +35,6 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   ];
 
   React.useEffect(() => {
-    // Load initial tasks (mock data for now)
     setTasks(mockTasks);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -45,7 +43,6 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setIsLoading(true);
     setError(null);
     try {
-      // Mock API call - replace with actual API
       const newTask: Task = {
         id: Date.now().toString(),
         title: taskData.title,
@@ -56,7 +53,7 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         status: 'todo',
         createdAt: new Date(),
         updatedAt: new Date(),
-        userId: 'user1', // Replace with actual userId from Auth0
+        userId: 'user1',
       };
       setTasks((prev) => [...prev, newTask]);
     } catch (err) {
@@ -70,7 +67,6 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setIsLoading(true);
     setError(null);
     try {
-      // Mock API call - replace with actual API
       setTasks((prev) =>
         prev.map((task) =>
           task.id === id
@@ -97,7 +93,6 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setIsLoading(true);
     setError(null);
     try {
-      // Mock API call - replace with actual API
       setTasks((prev) => prev.filter((task) => task.id !== id));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to delete task');

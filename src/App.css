@@ -25,7 +25,6 @@ body {
   padding: 0;
 }
 
-/* Buttons */
 button {
   font-family: inherit;
 }
@@ -35,7 +34,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Links */
 a {
   color: #667eea;
   text-decoration: none;
@@ -46,7 +44,6 @@ a:hover {
   color: #5568d3;
 }
 
-/* Utility Classes */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -80,7 +77,6 @@ a:hover {
 .gap-3 { gap: 1.5rem; }
 .gap-4 { gap: 2rem; }
 
-/* Responsive */
 @media (max-width: 768px) {
   .container {
     padding: 0 1rem;

@@ -1,4 +1,3 @@
-// Task-related types
 export interface Task {
   id: string;
   title: string;
@@ -15,7 +14,6 @@ export interface Task {
 export type TaskStatus = 'todo' | 'in-progress' | 'completed' | 'archived';
 export type Priority = 'low' | 'medium' | 'high' | 'urgent';
 
-// Form validation types
 export interface TaskFormData {
   title: string;
   description: string;
@@ -32,7 +30,6 @@ export interface FormErrors {
   tags?: string;
 }
 
-// User and Auth0 types
 export interface User {
   sub: string;
   name?: string;
@@ -50,7 +47,6 @@ export interface Auth0Context {
   getAccessToken: () => Promise<string>;
 }
 
-// Task context types
 export interface TaskContextType {
   tasks: Task[];
   isLoading: boolean;
@@ -63,7 +59,6 @@ export interface TaskContextType {
   clearError: () => void;
 }
 
-// API response types
 export interface ApiResponse<T> {
   success: boolean;
   data?: T;
