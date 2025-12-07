@@ -1,0 +1,34 @@
+/* Create Task Page Styles */
+.create-task-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.create-task-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.create-task-container h2 {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  color: #1f2937;
+}
+
+@media (max-width: 768px) {
+  .create-task-page {
+    padding: 1rem;
+  }
+
+  .create-task-container {
+    padding: 1.5rem;
+  }
+
+  .create-task-container h2 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,46 +1,101 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# TaskMaster Pro
 
-## Available Scripts
+A TypeScript React task management application with Auth0 authentication.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Task dashboard with list, filtering, and quick counts
+- Task details view (description, status, priority, due date, tags)
+- Create / Edit / Delete tasks with client-side validation
+- Protected routes with Auth0 authentication
+- TypeScript-driven codebase (interfaces, Context API, typed hooks)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Prerequisites
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- Node.js (v20+ recommended)
+- npm
+- An Auth0 tenant and application (Single Page Application)
 
-### `npm test`
+## Project layout (key files)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `src/contexts/TaskContext.tsx` — Task global state and CRUD functions
+- `src/contexts/Auth0Context.tsx` — Auth0 wrapper and typed hook
+- `src/pages/` — `Dashboard`, `CreateTask`, `EditTask`, `TaskDetails`, `Login`
+- `src/components/` — `TaskForm`, `TaskList`, `TaskCard`, `PrivateRoute`, `Header`
+- `src/types/index.ts` — TypeScript interfaces and types
 
-### `npm run build`
+## Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Install dependencies:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```powershell
+Set-Location 'C:\Users\deonb\OneDrive\Documents\taskmaster-pro\taskmaster-pro'
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. Create a `.env.local` file in the project root with your Auth0 values (example):
 
-### `npm run eject`
+```env
+REACT_APP_AUTH0_DOMAIN=your-tenant.us.auth0.com
+REACT_APP_AUTH0_CLIENT_ID=YOUR_CLIENT_ID
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+3. Configure your Auth0 Application (exact values required):
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Dashboard → Applications → Applications → select your app (match Client ID).
+- Under **Settings**, add the following to **Allowed Callback URLs**:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```
+http://localhost:3000
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- Also add `http://localhost:3000` to **Allowed Logout URLs** and **Allowed Web Origins (CORS)**.
+- Click **Save Changes**.
 
-## Learn More
+> Auth0 requires exact matches for callback URLs (protocol + host + port).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Run (development)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```powershell
+Set-Location 'C:\Users\deonb\OneDrive\Documents\taskmaster-pro\taskmaster-pro'
+npm run dev
+# Open http://localhost:3000 in your browser
+```
+
+## Build (production)
+
+```powershell
+npm run build
+# Serve the build folder with a static server, e.g.:
+# npm install -g serve
+# serve -s build
+```
+
+## Notes
+
+- The app currently uses an in-memory/mock data store inside `TaskContext` — replace with a real API to persist tasks.
+- TypeScript types are provided in `src/types/index.ts` to enforce shape/validation across the app.
+- Some dev dependencies may show transitive vulnerabilities; these were audited and the app builds. Consider addressing them in CI or by upgrading specific packages before production.
+- If you want to automate adding callback URLs to Auth0, use the Auth0 Management API (requires a Machine-to-Machine app with `update:clients` scope). Keep credentials secure.
+
+## Tests
+
+- Run unit tests (if any):
+
+```powershell
+npm test
+```
+
+## Next steps / suggestions
+
+- Hook up a backend API (Node/Express, Firebase, or similar) to persist tasks per user.
+- Add role-based permissions if needed via Auth0 rules/roles.
+- Add end-to-end tests (Cypress) and CI pipeline for build + test.
+
+---
+
+If you'd like, I can:
+- Add a `SUBMISSION.md` tailored for your instructor/grader.
+- Create a small script to export current mock tasks to JSON for submission.
+- Help wire a simple Express API to persist tasks locally or to a database.

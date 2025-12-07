@@ -1,0 +1,54 @@
+/* Edit Task Page Styles */
+.edit-task-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.edit-task-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.edit-task-container h2 {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  color: #1f2937;
+}
+
+.edit-task-container p {
+  text-align: center;
+  color: #6b7280;
+  margin-bottom: 2rem;
+}
+
+.edit-task-container button {
+  background-color: #667eea;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-task-container button:hover {
+  background-color: #5568d3;
+}
+
+@media (max-width: 768px) {
+  .edit-task-page {
+    padding: 1rem;
+  }
+
+  .edit-task-container {
+    padding: 1.5rem;
+  }
+
+  .edit-task-container h2 {
+    font-size: 1.5rem;
+  }
+}
